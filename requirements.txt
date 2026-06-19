@@ -1,0 +1,14 @@
+# YouTube Video Summarizer Agent – Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# Fetches transcripts/captions from YouTube videos (no API key needed)
+youtube-transcript-api==1.2.4
+
+# Official Google Generative AI (Gemini) Python SDK
+google-generativeai==0.7.2
+
+# Loads environment variables from a .env file
+python-dotenv==1.0.1
+
+# Web application framework for the browser UI
+Flask==3.0.3

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YouTube Summarizer Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">AI video intelligence</p>
+          <h1>YouTube Summarizer Agent</h1>
+          <p class="hero-text">
+            Turn long videos into a concise summary, study notes, key takeaways,
+            and clear action items powered by Gemini.
+          </p>
+        </div>
+
+        <form id="summary-form" class="search-panel" autocomplete="off">
+          <label for="youtube-url">YouTube video URL</label>
+          <div class="input-row">
+            <input
+              id="youtube-url"
+              name="url"
+              type="url"
+              placeholder="https://www.youtube.com/watch?v=..."
+              required
+            >
+            <button type="submit" id="submit-button">
+              <span class="button-label">Analyze</span>
+              <span class="button-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p id="status-message" class="status-message" role="status"></p>
+        </form>
+      </section>
+
+      <section class="metrics-strip" aria-label="Result metrics">
+        <div>
+          <span id="metric-video">--</span>
+          <p>Video ID</p>
+        </div>
+        <div>
+          <span id="metric-words">--</span>
+          <p>Transcript words</p>
+        </div>
+        <div>
+          <span>4</span>
+          <p>Generated sections</p>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="sidebar" aria-label="Analysis sections">
+          <button class="tab-button active" type="button" data-target="summary">Summary</button>
+          <button class="tab-button" type="button" data-target="notes">Detailed Notes</button>
+          <button class="tab-button" type="button" data-target="takeaways">Key Takeaways</button>
+          <button class="tab-button" type="button" data-target="actions">Action Items</button>
+        </aside>
+
+        <section class="result-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Analysis output</p>
+              <h2 id="panel-title">Summary</h2>
+            </div>
+            <button type="button" id="copy-button" class="ghost-button">Copy</button>
+          </div>
+
+          <article id="summary" class="result-content active">
+            <p class="empty-state">Paste a YouTube link and start the analysis.</p>
+          </article>
+          <article id="notes" class="result-content"></article>
+          <article id="takeaways" class="result-content"></article>
+          <article id="actions" class="result-content"></article>
+        </section>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
